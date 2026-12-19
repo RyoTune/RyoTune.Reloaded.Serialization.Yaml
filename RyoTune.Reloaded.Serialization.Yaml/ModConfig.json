@@ -2,7 +2,7 @@
   "ModId": "RyoTune.Reloaded.Serialization.Yaml",
   "ModName": "YAML Serialization",
   "ModAuthor": "RyoTune",
-  "ModVersion": "1.0.0",
+  "ModVersion": "1.1.0",
   "ModDescription": "YAML serialization as a shared library with YamlDotNet.",
   "ModDll": "RyoTune.Reloaded.Serialization.Yaml.dll",
   "ModIcon": "Preview.png",

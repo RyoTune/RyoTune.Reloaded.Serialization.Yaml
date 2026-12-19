@@ -12,6 +12,8 @@ public class Mod : ModBase, IExports
     private readonly IModConfig _modConfig;
 
     private readonly IReloadedYaml _reloadedYaml;
+    private readonly IYamlDeserializer _deserializer;
+    private readonly IYamlSerializer _serializer;
 
     public Mod(ModContext context)
     {
@@ -21,7 +23,12 @@ public class Mod : ModBase, IExports
         _modConfig = context.ModConfig;
         
         _reloadedYaml = new ReloadedYaml();
+        _deserializer = _reloadedYaml.CreateDeserializer();
+        _serializer = _reloadedYaml.CreateSerializer();
+        
         _modLoader.AddOrReplaceController(_owner, _reloadedYaml);
+        _modLoader.AddOrReplaceController(_owner, _deserializer);
+        _modLoader.AddOrReplaceController(_owner, _serializer);
     }
 
     #region For Exports, Serialization etc.
